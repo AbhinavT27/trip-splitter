@@ -66,6 +66,8 @@ EVERYONE = re.compile(r"\b(?:everyone|everybody|all of us|all \d+|all|the group|
 NIGHTS_KW = re.compile(r"\b(?:by|per)\s+(?:the\s+)?nights?\b|\bby nights stayed\b|\bnightly split\b", re.I)
 LODGING = re.compile(r"\b(?:airbnb|vrbo|hotel|motel|hostel|cabin|condo|rental house|beach house|lodging|lodge|inn|"
                      r"campsite|resort|stay)\b", re.I)
+SUBTOTAL_LINE = re.compile(r"^\s*(?:items?\s+)?sub[\s-]?totals?\b", re.I)
+TOTAL_LINE = re.compile(r"^\s*(?:grand\s+)?totals?\b(?!\s+(?:tax|tip))", re.I)
 PROPORTIONAL = re.compile(r"^\s*(?:sales\s+)?(?:tax(?:es)?|tip|tips|gratuity|service(?:\s+(?:charge|fee))?|fees?|"
                           r"delivery fee|discount|coupon|promo)\b", re.I)
 SPLIT_WORDS = r"(?:between|among|amongst|just|only|with|for|split|shared by|split by|split with|not|except|minus|" \
@@ -149,6 +151,16 @@ def strip_prefix(line):
         line = MONTH_DATE.sub("", line, count=1)
         line = DAY_DATE.sub("", line, count=1)
     return line.strip()
+
+
+def leading_date(line):
+    """The date written at the start of a line ('3/14', 'Mar 14:', 'Sat:'), or None. Kept for the ledger CSV only."""
+    line = BULLET.sub("", line, count=1)
+    for rx in (NUM_DATE, MONTH_DATE, DAY_DATE):
+        m = rx.match(line)
+        if m:
+            return m.group(0).strip(" :,-\u2013")
+    return None
 
 
 def name_regex(names):
@@ -548,7 +560,7 @@ def parse_entry(kind, lineno, raw, fields, items, ctx, learned):
         rest2 = (rest[:span[0]] + " " + rest[span[1]:]) if span else rest
         desc, clause = split_desc(rest2, ctx)
         e = finish_expense(lineno, raw, desc or f"Receipt on line {lineno}", None, False, payer_raw, clause, False, ctx,
-                           learned)
+                           learned, date=leading_date(raw))
         e["method"] = "itemized"
         e["stated_total"] = amt["cents"] if amt else None
         e["stated_currency"] = amt["currency"] if amt else None
@@ -556,6 +568,16 @@ def parse_entry(kind, lineno, raw, fields, items, ctx, learned):
         for ilineno, iraw in items:
             ib = strip_prefix(iraw)
             iamt = find_amount(re.sub(r"\((?![\s\d.,$€£¥-]*\))[^)]*\)", " ", ib))
+            if SUBTOTAL_LINE.match(ib):  # the receipt's printed subtotal: a check on the items, not an item
+                if iamt:
+                    e["stated_subtotal"] = iamt
+                    e["stated_subtotal_line"] = ilineno
+                continue
+            if TOTAL_LINE.match(ib):  # a printed total inside the receipt: same as the amount on the payer line
+                if iamt and e["stated_total"] is None:
+                    e["stated_total"] = iamt["cents"]
+                    e["stated_currency"] = iamt["currency"]
+                continue
             pctm = re.search(r"(\d+(?:\.\d+)?)\s*%", ib)
             iun = iamt is None and bool(UNREADABLE.search(ib))
             irest = ib.replace(iamt["text"], " ", 1) if iamt else UNREADABLE.sub(" ", ib)
@@ -595,7 +617,7 @@ def parse_entry(kind, lineno, raw, fields, items, ctx, learned):
     rest2 = (rest[:span[0]] + " " + rest[span[1]:]) if span else rest
     desc, clause = split_desc(rest2, ctx)
     e = finish_expense(lineno, raw, desc or f"Expense on line {lineno}", amt, unreadable, payer_raw, clause, refund, ctx,
-                       learned)
+                       learned, date=leading_date(raw))
     if notes:
         e["notes"] = notes
     return e
@@ -697,6 +719,8 @@ def build(text):
                "participants": [], "shares": {}, "status": "counted"}
         if e.get("notes"):
             out["notes"] = e["notes"]
+        if e.get("date"):
+            out["date"] = e["date"]
         # payer
         pr = e["payer_raw"]
         payer = None
@@ -862,15 +886,58 @@ def short(desc):
     return d if len(d) <= 26 else d[:24].rsplit(" ", 1)[0]
 
 
+def infer_from_subtotal(e, out, ctx, convert, sym):
+    """One smudged item + a printed subtotal -> the missing price is subtotal minus the readable items. Only when exactly
+    one regular item is unreadable and the result is positive; two or more missing are reported, never guessed.
+    Returns {item line: cents} for the inferred item (or {})."""
+    sub_amt = e.get("stated_subtotal")
+    if not sub_amt:
+        return {}
+    lineno = out["line"]
+    subtotal = convert(sub_amt, e.get("stated_subtotal_line", lineno))
+    out["stated_subtotal"] = f2(subtotal)
+    regular = [it for it in e["items"] if not it["proportional"] and it["pct"] is None]
+    missing = [it for it in regular if it["unreadable"] or it["amt"] is None]
+    readable = sum(convert(it["amt"], it["line"]) for it in regular if it["amt"] is not None and not it["unreadable"])
+    if len(missing) == 1:
+        guess = subtotal - readable
+        it = missing[0]
+        if guess > 0:
+            out["inferred_from_subtotal"] = {"line": it["line"], "description": it["description"], "amount": f2(guess),
+                                             "subtotal": f2(subtotal), "readable_items": f2(readable)}
+            ctx.flag("inferred from subtotal", f"receipt on line {lineno}: '{it['description']}' (line {it['line']}) was "
+                     f"unreadable, so I worked it out from the printed subtotal: {money(subtotal, sym)} - "
+                     f"{money(readable, sym)} for the readable items = {money(guess, sym)}. It's counted; check it "
+                     f"against the receipt.", [lineno, it["line"]], description=it["description"], amount=f2(guess),
+                     subtotal=f2(subtotal))
+            return {it["line"]: guess}
+        ctx.flag("receipt subtotal", f"receipt on line {lineno}: the printed subtotal is {money(subtotal, sym)} but the "
+                 f"readable items already add up to {money(readable, sym)}, so it can't be the missing "
+                 f"'{it['description']}' price. Check the subtotal and that line.", [lineno, it["line"]],
+                 stated=f2(subtotal), items_total=f2(readable))
+    elif len(missing) >= 2:
+        ctx.flag("receipt subtotal", f"receipt on line {lineno}: {len(missing)} items are unreadable, so the printed "
+                 f"subtotal ({money(subtotal, sym)}) can't tell me each price. I didn't guess; tell me the numbers.",
+                 [lineno] + [it["line"] for it in missing], stated=f2(subtotal), items_total=f2(readable))
+    elif readable != subtotal:
+        ctx.flag("receipt subtotal", f"receipt on line {lineno}: the printed subtotal is {money(subtotal, sym)} but the "
+                 f"items add up to {money(readable, sym)}. I used the items; check for a missing or mistyped line.",
+                 [lineno], stated=f2(subtotal), items_total=f2(readable))
+    return {}
+
+
 def itemize(e, out, parts, weights, payer, ctx, sp, convert, everyone, sym):
     lineno = out["line"]
     items_out, per, prop = [], {}, []
     regular_total = 0
     unreadable = []
+    inferred = infer_from_subtotal(e, out, ctx, convert, sym)
     for it in e["items"]:
         row = {"line": it["line"], "description": it["description"], "amount": None, "split_said": it["clause"],
                "participants": [], "shares": {}}
-        if it["unreadable"]:
+        if it["line"] in inferred:
+            row["inferred_from_subtotal"] = True
+        elif it["unreadable"]:
             unreadable.append(it)
             row["status"] = "unreadable"
             items_out.append(row)
@@ -880,11 +947,11 @@ def itemize(e, out, parts, weights, payer, ctx, sp, convert, everyone, sym):
             prop.append((it, row))
             items_out.append(row)
             continue
-        if it["amt"] is None:
+        if it["amt"] is None and it["line"] not in inferred:
             row["status"] = "no amount"
             items_out.append(row)
             continue
-        cents = convert(it["amt"], it["line"])
+        cents = inferred[it["line"]] if it["line"] in inferred else convert(it["amt"], it["line"])
         row["amount"] = f2(cents)
         if it["proportional"]:
             row["cents"] = cents
@@ -1062,6 +1129,11 @@ def digest(L):
                if L["transfers"] else "Transfers: none, everyone is even")
     for t in L["transfers"]:
         out.append(f"  {t['from']} -> {t['to']} {m(t['amount'])}   note: \"{t['note']}\"")
+    for x in L["expenses"]:
+        inf = x.get("inferred_from_subtotal")
+        if inf:
+            out.append(f"  ~ inferred_from_subtotal: line {inf['line']} '{inf['description']}' = {m(inf['amount'])} "
+                       f"(printed subtotal {m(inf['subtotal'])} - readable items {m(inf['readable_items'])})")
     if L["flags"]:
         out.append(f"Check these ({len(L['flags'])}):")
         for f in L["flags"]:
@@ -1069,6 +1141,39 @@ def digest(L):
     for a in L["assumptions"]:
         out.append(f"  * {a}")
     return "\n".join(out)
+
+
+def cell(v):
+    """Text a spreadsheet won't run as a formula ('=SUM(...)' typed as an expense name stays text)."""
+    v = "" if v is None else str(v)
+    return "'" + v if v[:1] in ("=", "+", "@") or (v[:1] == "-" and not re.fullmatch(r"-\d+(?:\.\d+)?", v)) else v
+
+
+def write_csvs(L, out):
+    """Two spreadsheets next to ledger.json: every expense with each person's share, and the settle-up payments.
+    Payment notes only: the skill never sends or requests money."""
+    people = L["people"]
+    with open(out / "ledger.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "description", "paid_by", "amount", "split_among", "status"] + [cell(f"{p} share") for p in people] + ["notes"])
+        for x in L["expenses"]:
+            counted = x["status"] == "counted"
+            notes = []
+            inf = x.get("inferred_from_subtotal")
+            if inf:
+                notes.append(f"'{inf['description']}' {inf['amount']:.2f} worked out from the printed subtotal {inf['subtotal']:.2f}")
+            if not counted:
+                notes.append("not in the balances yet")
+            w.writerow([cell(x.get("date")), cell(x["description"]), cell(x["payer"]),
+                        f"{x['amount']:.2f}" if counted and x["amount"] is not None else "",
+                        cell("; ".join(x["participants"]) if counted else ""), x["status"]]
+                       + [f"{x['shares'][p]:.2f}" if counted and p in x["shares"] else "" for p in people] + [cell("; ".join(notes))])
+    with open(out / "settle_up.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["from", "to", "amount", "note"])
+        for t in L["transfers"]:
+            w.writerow([cell(t["from"]), cell(t["to"]), f"{t['amount']:.2f}", cell(t["note"])])
+    return [out / "ledger.csv", out / "settle_up.csv"]
 
 
 def main(argv=None):
@@ -1096,8 +1201,10 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "ledger.json").write_text(json.dumps(ledger, indent=1, ensure_ascii=False), encoding="utf-8")
+    files = write_csvs(ledger, out)
     print(digest(ledger))
     print(f"Saved {out}/ledger.json")
+    print("Export: " + ", ".join(str(f) for f in files))
     return 0
 
 

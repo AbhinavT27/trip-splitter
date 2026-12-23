@@ -53,8 +53,9 @@ Tahoe, me Sam Jess Leo. Airbnb $642 I paid, Leo left a day early. Jess got gas 6
 - **💸 Who pays whom:** the fewest payments that settle everyone. It checks its answer against an exhaustive search for groups up to 12.
 - **🧾 The breakdown:** each person's paid, share and net.
 - **📝 Payment notes:** one short note per payment, ready to paste into whatever app you use ("Tahoe weekend: Cabin (Airbnb), Gas home"). No links, no usernames.
-- **⚠️ Check these:** likely duplicates, unreadable `[?]` amounts (left out, never guessed), names that aren't on the list, receipt totals that don't add up, and every assumption it made.
+- **⚠️ Check these:** likely duplicates, unreadable `[?]` amounts (left out, never guessed; one smudged receipt item is worked out from the printed subtotal and marked as such), names that aren't on the list, receipt totals that don't add up, and every assumption it made.
 - **💬 Group-chat message:** a short, friendly summary you can paste. No guilt trips.
+- **📎 Spreadsheets** (`.split/ledger.csv` and `.split/settle_up.csv`): every expense with date, payer, amount, who split it and each person's share, plus the payments to make (from, to, amount, note). Payment notes only; it never sends money.
 
 ## Examples
 
@@ -70,7 +71,7 @@ Full, unedited outputs from real test runs are in [`tests/runs/`](tests/runs).
 ## The numbers are checked
 
 ```bash
-python3 scripts/split.py --demo        # settle the sample, writes .split/ledger.json
+python3 scripts/split.py --demo        # settle the sample, writes .split/ledger.json + ledger.csv + settle_up.csv
 python3 scripts/check_split.py tests/runs/demo.md --ledger tests/runs/demo.split/ledger.json
 ```
 

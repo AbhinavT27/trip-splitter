@@ -292,6 +292,124 @@ class TestChecker(unittest.TestCase):
         self.assertTrue(any("don't settle" in p for p in check_split.check(GOOD, L)))
 
 
+SMUDGED = ("People: Rosa, Kip, Dana, Theo\nDinner at Harbor Noodle House paid by Rosa, itemized:\n"
+           "  - Pork dumplings 14.50 everyone\n  - Spicy dan dan noodles 16.00 not Kip\n  - Garlic noodles 15.50 not Kip\n"
+           "  - Tofu rice bowl 13.75 not Kip\n  - Duck bun x2 18.00 not Kip\n  - Lychee soda x3 12.00 not Kip\n"
+           "  - Draft beer x2 [?] just Kip\n  - Subtotal 105.75\n  - Tax 9.25\n  - Tip 20%\n")
+
+
+class TestInferFromSubtotal(unittest.TestCase):
+    """Bug fix: one smudged item + a printed subtotal -> the missing price is subtotal minus the readable items."""
+
+    def test_one_missing_item_is_inferred(self):
+        L = run(SMUDGED)
+        x = exp(L, 2)
+        self.assertEqual(x["status"], "counted")
+        self.assertEqual(x["stated_subtotal"], 105.75)
+        self.assertEqual(x["inferred_from_subtotal"], {"line": 9, "description": "Draft beer x2", "amount": 16.0,
+                                                       "subtotal": 105.75, "readable_items": 89.75})
+        beer = next(i for i in x["items"] if i["line"] == 9)
+        self.assertTrue(beer["inferred_from_subtotal"])
+        self.assertEqual(beer["shares"], {"Kip": 16.0})
+        self.assertFalse(any(i["description"].lower().startswith("subtotal") for i in x["items"]))  # not counted as an item
+        tip = next(i for i in x["items"] if i["description"] == "Tip")
+        self.assertEqual(tip["amount"], 21.15)  # 20% of the full 105.75 once the beers are in
+        self.assertEqual(x["amount"], 136.15)
+        self.assertFalse(any(f["kind"] == "unreadable" for f in L["flags"]))
+        self.assertTrue(any(f["kind"] == "inferred from subtotal" and f["amount"] == 16.0 for f in L["flags"]))
+        self.assertIn("inferred_from_subtotal: line 9 'Draft beer x2' = $16.00", split.digest(L))
+        # the same as typing the price in
+        L2 = run(SMUDGED.replace("[?]", "16.00"))
+        self.assertEqual([t["amount"] for t in L2["transfers"]], [t["amount"] for t in L["transfers"]])
+
+    def test_two_missing_items_are_reported_not_guessed(self):
+        L = run(SMUDGED.replace("Lychee soda x3 12.00", "Lychee soda x3 [?]"))
+        x = exp(L, 2)
+        self.assertNotIn("inferred_from_subtotal", x)
+        self.assertEqual(sum(1 for i in x["items"] if i.get("status") == "unreadable"), 2)
+        self.assertTrue(any(f["kind"] == "receipt subtotal" and "2 items are unreadable" in f["detail"] for f in L["flags"]))
+        self.assertTrue(any(f["kind"] == "unreadable" for f in L["flags"]))
+
+    def test_non_positive_result_is_not_used(self):
+        L = run(SMUDGED.replace("Subtotal 105.75", "Subtotal 80.00"))
+        x = exp(L, 2)
+        self.assertNotIn("inferred_from_subtotal", x)
+        self.assertTrue(any(f["kind"] == "receipt subtotal" for f in L["flags"]))
+        self.assertTrue(any(f["kind"] == "unreadable" for f in L["flags"]))
+
+    def test_subtotal_mismatch_without_missing_items(self):
+        L = run(SMUDGED.replace("[?]", "16.00").replace("Subtotal 105.75", "Subtotal 110.00"))
+        self.assertTrue(any(f["kind"] == "receipt subtotal" and f["stated"] == 110.0 for f in L["flags"]))
+
+    def test_checker_accepts_subtotal_and_inferred_price(self):
+        L = run(SMUDGED)
+        pp = {p["name"]: p for p in L["per_person"]}
+        m = lambda v: f"${abs(v):,.2f}"
+        sg = lambda v: ("+" if v > 0 else "-" if v < 0 else "") + m(v)
+        rows = "\n".join(f"| {n} | {m(p['paid'])} | {m(p['share'])} | {sg(p['net'])} |" for n, p in pp.items())
+        pays = "\n".join(f"- **{t['from']} → {t['to']}: {m(t['amount'])}**" for t in L["transfers"])
+        notes = "\n".join(f"- {t['from']} → {t['to']}: `{t['note']}`" for t in L["transfers"])
+        lo, hi = L["spend_range"]["min"], L["spend_range"]["max"]
+        reply = (f"### 🧳 The trip: Trip\nOne receipt, {m(L['total'])} total. Shares run from {m(lo['share'])} ({lo['name']}) "
+                 f"to {m(hi['share'])} ({hi['name']}).\n\n#### 💸 Who pays whom\n{pays}\n\n#### 🧾 The breakdown\n"
+                 f"| Person | Paid | Share | Net |\n|---|---|---|---|\n{rows}\n\n#### 📝 Payment notes\n{notes}\n\n"
+                 "#### ⚠️ Check these\n- The draft beer price was smudged, so I worked it out from the printed subtotal: "
+                 "$105.75 - $89.75 = $16.00. Check it against the receipt.\n- Tax and tip split in proportion.\n\n"
+                 "#### 💬 Group-chat message\n> " + ", ".join(f"{t['from']} sends Rosa {m(t['amount'])}" for t in L["transfers"]) + ".\n"
+                 "\n📎 Saved: .split/ledger.csv and .split/settle_up.csv (the ledger and the payments as spreadsheets)\n")
+        self.assertEqual(check_split.check(reply, L), [])
+        vague = reply.replace("I worked it out from the printed subtotal: $105.75 - $89.75 = $16.00", "it's $16.00")
+        self.assertTrue(any("printed subtotal" in p for p in check_split.check(vague, L)))
+
+
+class TestCsvExport(unittest.TestCase):
+    def test_demo_writes_ledger_and_settle_up(self):
+        import csv
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "split.py"), "--demo"], cwd=d,
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(r.stdout.strip().splitlines()[-1], "Export: .split/ledger.csv, .split/settle_up.csv")
+            L = json.loads((Path(d) / ".split" / "ledger.json").read_text())
+            with open(Path(d) / ".split" / "ledger.csv", newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            with open(Path(d) / ".split" / "settle_up.csv", newline="", encoding="utf-8") as f:
+                pays = list(csv.DictReader(f))
+        self.assertEqual(len(rows), len(L["expenses"]))
+        for row, x in zip(rows, L["expenses"]):
+            self.assertEqual(row["description"], x["description"])
+            self.assertEqual(row["paid_by"], x["payer"])
+            self.assertEqual(float(row["amount"]), x["amount"])
+            self.assertEqual(row["split_among"].split("; "), x["participants"])
+            for p in L["people"]:
+                self.assertEqual(float(row[f"{p} share"] or 0), x["shares"].get(p, 0.0))
+        self.assertAlmostEqual(sum(float(r["amount"]) for r in rows), L["total"], places=2)
+        self.assertEqual([(p["from"], p["to"], float(p["amount"]), p["note"]) for p in pays],
+                         [(t["from"], t["to"], t["amount"], t["note"]) for t in L["transfers"]])
+
+    def test_unreadable_dates_and_formula_text(self):
+        import csv
+        L = run("People: Sam, Leo\n3/14 Gas $20 paid by Sam\nMar 15: =SUM(A1) snacks $8 paid by Leo\nice cream $[?] Leo\n")
+        with tempfile.TemporaryDirectory() as d:
+            split.write_csvs(L, Path(d))
+            with open(Path(d) / "ledger.csv", newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual(rows[0]["date"], "3/14")
+        self.assertEqual(rows[1]["date"], "Mar 15")
+        self.assertTrue(rows[1]["description"].startswith("'="))
+        self.assertEqual(rows[2]["status"], "unreadable")
+        self.assertEqual(rows[2]["amount"], "")
+        self.assertIn("not in the balances", rows[2]["notes"])
+
+    def test_inferred_price_noted_in_csv(self):
+        import csv
+        with tempfile.TemporaryDirectory() as d:
+            split.write_csvs(run(SMUDGED), Path(d))
+            with open(Path(d) / "ledger.csv", newline="", encoding="utf-8") as f:
+                row = next(csv.DictReader(f))
+        self.assertIn("16.00 worked out from the printed subtotal 105.75", row["notes"])
+
+
 class TestRecordedRuns(unittest.TestCase):
     def test_every_recorded_run_passes_checker(self):
         for r in sorted((ROOT / "tests" / "runs").glob("*.md")):

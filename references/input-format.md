@@ -51,6 +51,7 @@ Dinner at Harbor Noodle House $115.00 paid by Rosa, itemized:
 - `Tax`, `Tip`, `Service`, `Fee`, `Discount` lines with no names are split in proportion to what each person's items cost.
 - `Tip 20%` is worked out on the item subtotal (before tax), rounded to the cent.
 - An amount after the payer line (`$115.00`) is the receipt's printed total: it's checked against the items. If exactly one line is `[?]` and there's no % line, the script says what that line would be if the printed total is right, and asks before using it.
+- A `Subtotal` line (`- Subtotal 105.75`) is the printed subtotal, not an item: the regular items (not tax, tip, fees or discounts) are checked against it. If exactly one item is `[?]`, its price is worked out as the subtotal minus the readable items (only if that's more than 0) and marked `inferred_from_subtotal`. With two or more `[?]` items nothing is guessed; it says so. A `Total` line inside the receipt counts as the printed total.
 
 ## Table input
 

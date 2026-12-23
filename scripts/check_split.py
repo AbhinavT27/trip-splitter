@@ -6,7 +6,8 @@ Exit 0 = pass, 1 = problems (printed one per line).
 
 Checks: the six sections in order; the ledger's own transfers settle every balance to zero, to the cent; every
 transfer, every person's paid/share/net and every payment note is in the reply; every money amount in the reply
-comes from the ledger; each flag (duplicates, [?] amounts, people missing from the list) is raised; no payment links,
+comes from the ledger (a printed receipt subtotal and a price worked out from it are in the ledger too); each flag
+(duplicates, [?] amounts, a price inferred from the subtotal, people missing from the list) is raised; no payment links,
 handles or emails; no claims of sending or requesting money; no shaming; no tax advice; no made-up exchange rate.
 """
 import argparse
@@ -162,8 +163,10 @@ def check(text, L):
                      if w not in ("the", "and", "for", "with", "from", "way")][:2]
             if words and not any(re.search(rf"\b{w}", chk, re.I) for w in words):
                 probs.append(f"⚠️ doesn't mention the {k}: '{f['description']}'")
+        if k == "inferred from subtotal" and "subtotal" not in chk.lower():
+            probs.append(f"⚠️ should say '{f.get('description')}' was worked out from the printed subtotal, so they can check it")
         if k in ("missing nights", "who is me", "no one shares it", "receipt total", "stated total", "ratio",
-                 "percentages") and not re.search(rf"\b(?:{'|'.join(map(str, f['lines']))})\b", chk) \
+                 "percentages", "receipt subtotal") and not re.search(rf"\b(?:{'|'.join(map(str, f['lines']))})\b", chk) \
                 and not any(w in chk.lower() for w in re.findall(r"[a-z]{5,}", f["detail"].lower())[:3]):
             probs.append(f"⚠️ doesn't raise the {k} on line {f['lines'][0] if f['lines'] else '?'}")
 
