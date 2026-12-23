@@ -1,0 +1,10 @@
+Trip: Concert night
+People: Ava, Ben, Cleo
+
+| What | Amount | Paid by | Split |
+|---|---|---|---|
+| Tickets x3 | $267.00 | Ava | everyone |
+| Rideshare there | $23.40 | Ben | everyone |
+| Pizza after | $41.85 | Cleo | everyone |
+| Rideshare home | $19.12 | Cleo | everyone |
+| Tour poster | $35.00 | Ben | just Ben |

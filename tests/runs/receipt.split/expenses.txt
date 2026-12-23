@@ -1,0 +1,14 @@
+Trip: Harbor Noodle House dinner
+People: Rosa, Kip, Dana, Theo
+Me: Theo
+Dinner at Harbor Noodle House $115.00 paid by Rosa, itemized:
+  - Pork dumplings 14.50 everyone
+  - Spicy dan dan noodles 16.00 not Kip
+  - Garlic noodles 15.50 not Kip
+  - Tofu rice bowl 13.75 not Kip
+  - Duck bun x2 18.00 not Kip
+  - Lychee soda x3 12.00 not Kip
+  - Draft beer x2 [?] just Kip
+  - Tax 9.25
+  - Tip 20%
+

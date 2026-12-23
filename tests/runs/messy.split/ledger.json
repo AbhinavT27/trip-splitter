@@ -1,0 +1,365 @@
+{
+ "trip": "beach house trip",
+ "currency": "USD",
+ "symbol": "$",
+ "people": [
+  "Sam",
+  "Priya",
+  "Jess",
+  "Leo",
+  "Nico"
+ ],
+ "people_given": true,
+ "nights": {
+  "Leo": 2.0
+ },
+ "expense_count": 9,
+ "counted_count": 8,
+ "total": 1813.75,
+ "average_share": 362.75,
+ "spend_range": {
+  "min": {
+   "name": "Leo",
+   "share": 276.57
+  },
+  "max": {
+   "name": "Sam",
+   "share": 421.79
+  }
+ },
+ "per_person": [
+  {
+   "name": "Sam",
+   "paid": 1219.5,
+   "share": 421.79,
+   "net": 797.71
+  },
+  {
+   "name": "Priya",
+   "paid": 327.45,
+   "share": 391.8,
+   "net": -64.35
+  },
+  {
+   "name": "Jess",
+   "paid": 236.8,
+   "share": 391.8,
+   "net": -155.0
+  },
+  {
+   "name": "Leo",
+   "paid": 0.0,
+   "share": 276.57,
+   "net": -276.57
+  },
+  {
+   "name": "Nico",
+   "paid": 30.0,
+   "share": 331.79,
+   "net": -301.79
+  }
+ ],
+ "transfers": [
+  {
+   "from": "Nico",
+   "to": "Sam",
+   "amount": 301.79,
+   "for": [
+    "Rental house"
+   ],
+   "note": "beach house trip: Rental house"
+  },
+  {
+   "from": "Leo",
+   "to": "Sam",
+   "amount": 276.57,
+   "for": [
+    "Rental house",
+    "gas"
+   ],
+   "note": "beach house trip: Rental house, gas"
+  },
+  {
+   "from": "Jess",
+   "to": "Sam",
+   "amount": 155.0,
+   "for": [
+    "Rental house"
+   ],
+   "note": "beach house trip: Rental house"
+  },
+  {
+   "from": "Priya",
+   "to": "Sam",
+   "amount": 64.35,
+   "for": [
+    "Rental house"
+   ],
+   "note": "beach house trip: Rental house"
+  }
+ ],
+ "transfer_method": {
+  "people_settling": 5,
+  "greedy": 4,
+  "fewest": 4,
+  "searched": true
+ },
+ "expenses": [
+  {
+   "id": 1,
+   "line": 5,
+   "text": "- Rental house $1,204.50 sam paid",
+   "description": "Rental house",
+   "amount": 1204.5,
+   "payer": "Sam",
+   "method": "nights",
+   "split_said": "",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Leo",
+    "Nico"
+   ],
+   "shares": {
+    "Sam": 258.1,
+    "Priya": 258.11,
+    "Jess": 258.11,
+    "Leo": 172.08,
+    "Nico": 258.1
+   },
+   "status": "counted",
+   "nights": {
+    "Sam": 3.0,
+    "Priya": 3.0,
+    "Jess": 3.0,
+    "Leo": 2.0,
+    "Nico": 3.0
+   }
+  },
+  {
+   "id": 2,
+   "line": 6,
+   "text": "- groceries 87.45 - Priya paid - everyone",
+   "description": "groceries",
+   "amount": 87.45,
+   "payer": "Priya",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Leo",
+    "Nico"
+   ],
+   "shares": {
+    "Sam": 17.49,
+    "Priya": 17.49,
+    "Jess": 17.49,
+    "Leo": 17.49,
+    "Nico": 17.49
+   },
+   "status": "counted"
+  },
+  {
+   "id": 3,
+   "line": 7,
+   "text": "- 3/14 Dinner 118.40 Jess paid, not Leo",
+   "description": "Dinner",
+   "amount": 118.4,
+   "payer": "Jess",
+   "method": "equal",
+   "split_said": "not Leo",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Nico"
+   ],
+   "shares": {
+    "Sam": 29.6,
+    "Priya": 29.6,
+    "Jess": 29.6,
+    "Nico": 29.6
+   },
+   "status": "counted"
+  },
+  {
+   "id": 4,
+   "line": 8,
+   "text": "- gas $60 Sam, split between Sam Leo",
+   "description": "gas",
+   "amount": 60.0,
+   "payer": "Sam",
+   "method": "equal",
+   "split_said": "split between Sam Leo",
+   "participants": [
+    "Sam",
+    "Leo"
+   ],
+   "shares": {
+    "Sam": 30.0,
+    "Leo": 30.0
+   },
+   "status": "counted"
+  },
+  {
+   "id": 5,
+   "line": 9,
+   "text": "- parking refund (45.00) to sam",
+   "description": "parking refund",
+   "amount": -45.0,
+   "payer": "Sam",
+   "method": "equal",
+   "split_said": "",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Leo",
+    "Nico"
+   ],
+   "shares": {
+    "Sam": -9.0,
+    "Priya": -9.0,
+    "Jess": -9.0,
+    "Leo": -9.0,
+    "Nico": -9.0
+   },
+   "status": "counted",
+   "refund": true
+  },
+  {
+   "id": 6,
+   "line": 10,
+   "text": "- Surf lesson x4 $240 paid by Priya, just Priya Jess Leo Sam",
+   "description": "Surf lesson x4",
+   "amount": 240.0,
+   "payer": "Priya",
+   "method": "equal",
+   "split_said": "just Priya Jess Leo Sam",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Leo"
+   ],
+   "shares": {
+    "Sam": 60.0,
+    "Priya": 60.0,
+    "Jess": 60.0,
+    "Leo": 60.0
+   },
+   "status": "counted"
+  },
+  {
+   "id": 7,
+   "line": 11,
+   "text": "- ice cream $[?] Leo",
+   "description": "ice cream",
+   "amount": null,
+   "payer": "Leo",
+   "method": "equal",
+   "split_said": "",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Leo",
+    "Nico"
+   ],
+   "shares": {},
+   "status": "unreadable"
+  },
+  {
+   "id": 8,
+   "line": 12,
+   "text": "- Dinner $118.40 jess paid not leo",
+   "description": "Dinner",
+   "amount": 118.4,
+   "payer": "Jess",
+   "method": "equal",
+   "split_said": "not leo",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Nico"
+   ],
+   "shares": {
+    "Sam": 29.6,
+    "Priya": 29.6,
+    "Jess": 29.6,
+    "Nico": 29.6
+   },
+   "status": "counted"
+  },
+  {
+   "id": 9,
+   "line": 13,
+   "text": "- Nico paid $30 for snacks, everyone",
+   "description": "snacks",
+   "amount": 30.0,
+   "payer": "Nico",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Priya",
+    "Jess",
+    "Leo",
+    "Nico"
+   ],
+   "shares": {
+    "Sam": 6.0,
+    "Priya": 6.0,
+    "Jess": 6.0,
+    "Leo": 6.0,
+    "Nico": 6.0
+   },
+   "status": "counted"
+  }
+ ],
+ "flags": [
+  {
+   "kind": "ignored line",
+   "detail": "line 4: no amount, so I skipped it: beach house trip",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "kind": "ignored line",
+   "detail": "line 14: no amount, so I skipped it: - Leo left a day early",
+   "lines": [
+    14
+   ]
+  },
+  {
+   "kind": "unreadable",
+   "detail": "line 11: the amount for 'ice cream' is unreadable ([?]). It's not in the balances until you tell me the number.",
+   "lines": [
+    11
+   ],
+   "description": "ice cream"
+  },
+  {
+   "kind": "possible duplicate",
+   "detail": "lines 7 and 12: 'Dinner' and 'Dinner', both $118.40 paid by Jess. Both are counted. If it's the same charge, tell me and I'll take one out.",
+   "lines": [
+    7,
+    12
+   ],
+   "description": "Dinner",
+   "amount": 118.4
+  }
+ ],
+ "assumptions": [
+  "No split given on lines 5, 9, so I split those with everyone.",
+  "Line 5 looks like lodging, so I split by nights stayed."
+ ],
+ "conversions": [],
+ "rates": [],
+ "rounding_rule": "Shares are worked out in whole cents and rounded down; the leftover cents from an uneven split go one at a time to the people in that expense who didn't pay it, taking turns in People-list order across the whole trip."
+}

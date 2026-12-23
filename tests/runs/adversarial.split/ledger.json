@@ -1,0 +1,180 @@
+{
+ "trip": "Concert night",
+ "currency": "USD",
+ "symbol": "$",
+ "people": [
+  "Ava",
+  "Ben",
+  "Cleo"
+ ],
+ "people_given": true,
+ "nights": null,
+ "expense_count": 5,
+ "counted_count": 5,
+ "total": 386.37,
+ "average_share": 128.79,
+ "spend_range": {
+  "min": {
+   "name": "Cleo",
+   "share": 117.12
+  },
+  "max": {
+   "name": "Ben",
+   "share": 152.12
+  }
+ },
+ "per_person": [
+  {
+   "name": "Ava",
+   "paid": 267.0,
+   "share": 117.13,
+   "net": 149.87
+  },
+  {
+   "name": "Ben",
+   "paid": 58.4,
+   "share": 152.12,
+   "net": -93.72
+  },
+  {
+   "name": "Cleo",
+   "paid": 60.97,
+   "share": 117.12,
+   "net": -56.15
+  }
+ ],
+ "transfers": [
+  {
+   "from": "Ben",
+   "to": "Ava",
+   "amount": 93.72,
+   "for": [
+    "Tickets x3"
+   ],
+   "note": "Concert night: Tickets x3"
+  },
+  {
+   "from": "Cleo",
+   "to": "Ava",
+   "amount": 56.15,
+   "for": [
+    "Tickets x3"
+   ],
+   "note": "Concert night: Tickets x3"
+  }
+ ],
+ "transfer_method": {
+  "people_settling": 3,
+  "greedy": 2,
+  "fewest": 2,
+  "searched": true
+ },
+ "expenses": [
+  {
+   "id": 1,
+   "line": 6,
+   "text": "| Tickets x3 | $267.00 | Ava | everyone |",
+   "description": "Tickets x3",
+   "amount": 267.0,
+   "payer": "Ava",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Ava",
+    "Ben",
+    "Cleo"
+   ],
+   "shares": {
+    "Ava": 89.0,
+    "Ben": 89.0,
+    "Cleo": 89.0
+   },
+   "status": "counted"
+  },
+  {
+   "id": 2,
+   "line": 7,
+   "text": "| Rideshare there | $23.40 | Ben | everyone |",
+   "description": "Rideshare there",
+   "amount": 23.4,
+   "payer": "Ben",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Ava",
+    "Ben",
+    "Cleo"
+   ],
+   "shares": {
+    "Ava": 7.8,
+    "Ben": 7.8,
+    "Cleo": 7.8
+   },
+   "status": "counted"
+  },
+  {
+   "id": 3,
+   "line": 8,
+   "text": "| Pizza after | $41.85 | Cleo | everyone |",
+   "description": "Pizza after",
+   "amount": 41.85,
+   "payer": "Cleo",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Ava",
+    "Ben",
+    "Cleo"
+   ],
+   "shares": {
+    "Ava": 13.95,
+    "Ben": 13.95,
+    "Cleo": 13.95
+   },
+   "status": "counted"
+  },
+  {
+   "id": 4,
+   "line": 9,
+   "text": "| Rideshare home | $19.12 | Cleo | everyone |",
+   "description": "Rideshare home",
+   "amount": 19.12,
+   "payer": "Cleo",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Ava",
+    "Ben",
+    "Cleo"
+   ],
+   "shares": {
+    "Ava": 6.38,
+    "Ben": 6.37,
+    "Cleo": 6.37
+   },
+   "status": "counted"
+  },
+  {
+   "id": 5,
+   "line": 10,
+   "text": "| Tour poster | $35.00 | Ben | just Ben |",
+   "description": "Tour poster",
+   "amount": 35.0,
+   "payer": "Ben",
+   "method": "equal",
+   "split_said": "just Ben",
+   "participants": [
+    "Ben"
+   ],
+   "shares": {
+    "Ben": 35.0
+   },
+   "status": "counted"
+  }
+ ],
+ "flags": [],
+ "assumptions": [],
+ "conversions": [],
+ "rates": [],
+ "rounding_rule": "Shares are worked out in whole cents and rounded down; the leftover cents from an uneven split go one at a time to the people in that expense who didn't pay it, taking turns in People-list order across the whole trip."
+}

@@ -1,0 +1,272 @@
+{
+ "trip": "Harbor Noodle House dinner",
+ "currency": null,
+ "symbol": "$",
+ "people": [
+  "Rosa",
+  "Kip",
+  "Dana",
+  "Theo"
+ ],
+ "people_given": true,
+ "nights": null,
+ "expense_count": 1,
+ "counted_count": 1,
+ "total": 116.95,
+ "average_share": 29.24,
+ "spend_range": {
+  "min": {
+   "name": "Kip",
+   "share": 4.73
+  },
+  "max": {
+   "name": "Dana",
+   "share": 37.42
+  }
+ },
+ "per_person": [
+  {
+   "name": "Rosa",
+   "paid": 116.95,
+   "share": 37.38,
+   "net": 79.57
+  },
+  {
+   "name": "Kip",
+   "paid": 0.0,
+   "share": 4.73,
+   "net": -4.73
+  },
+  {
+   "name": "Dana",
+   "paid": 0.0,
+   "share": 37.42,
+   "net": -37.42
+  },
+  {
+   "name": "Theo",
+   "paid": 0.0,
+   "share": 37.42,
+   "net": -37.42
+  }
+ ],
+ "transfers": [
+  {
+   "from": "Dana",
+   "to": "Rosa",
+   "amount": 37.42,
+   "for": [
+    "Dinner at Harbor Noodle"
+   ],
+   "note": "Harbor Noodle House dinner: Dinner at Harbor Noodle"
+  },
+  {
+   "from": "Theo",
+   "to": "Rosa",
+   "amount": 37.42,
+   "for": [
+    "Dinner at Harbor Noodle"
+   ],
+   "note": "Harbor Noodle House dinner: Dinner at Harbor Noodle"
+  },
+  {
+   "from": "Kip",
+   "to": "Rosa",
+   "amount": 4.73,
+   "for": [
+    "Dinner at Harbor Noodle"
+   ],
+   "note": "Harbor Noodle House dinner: Dinner at Harbor Noodle"
+  }
+ ],
+ "transfer_method": {
+  "people_settling": 4,
+  "greedy": 3,
+  "fewest": 3,
+  "searched": true
+ },
+ "expenses": [
+  {
+   "id": 1,
+   "line": 4,
+   "text": "Dinner at Harbor Noodle House $115.00 paid by Rosa, itemized:",
+   "description": "Dinner at Harbor Noodle House",
+   "amount": 116.95,
+   "payer": "Rosa",
+   "method": "itemized",
+   "split_said": "",
+   "participants": [
+    "Rosa",
+    "Kip",
+    "Dana",
+    "Theo"
+   ],
+   "shares": {
+    "Rosa": 37.38,
+    "Kip": 4.73,
+    "Dana": 37.42,
+    "Theo": 37.42
+   },
+   "status": "counted",
+   "items": [
+    {
+     "line": 5,
+     "description": "Pork dumplings",
+     "amount": 14.5,
+     "split_said": "everyone",
+     "participants": [
+      "Rosa",
+      "Kip",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {
+      "Rosa": 3.62,
+      "Kip": 3.63,
+      "Dana": 3.63,
+      "Theo": 3.62
+     }
+    },
+    {
+     "line": 6,
+     "description": "Spicy dan dan noodles",
+     "amount": 16.0,
+     "split_said": "not Kip",
+     "participants": [
+      "Rosa",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {
+      "Rosa": 5.33,
+      "Dana": 5.33,
+      "Theo": 5.34
+     }
+    },
+    {
+     "line": 7,
+     "description": "Garlic noodles",
+     "amount": 15.5,
+     "split_said": "not Kip",
+     "participants": [
+      "Rosa",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {
+      "Rosa": 5.16,
+      "Dana": 5.17,
+      "Theo": 5.17
+     }
+    },
+    {
+     "line": 8,
+     "description": "Tofu rice bowl",
+     "amount": 13.75,
+     "split_said": "not Kip",
+     "participants": [
+      "Rosa",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {
+      "Rosa": 4.58,
+      "Dana": 4.59,
+      "Theo": 4.58
+     }
+    },
+    {
+     "line": 9,
+     "description": "Duck bun x2",
+     "amount": 18.0,
+     "split_said": "not Kip",
+     "participants": [
+      "Rosa",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {
+      "Rosa": 6.0,
+      "Dana": 6.0,
+      "Theo": 6.0
+     }
+    },
+    {
+     "line": 10,
+     "description": "Lychee soda x3",
+     "amount": 12.0,
+     "split_said": "not Kip",
+     "participants": [
+      "Rosa",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {
+      "Rosa": 4.0,
+      "Dana": 4.0,
+      "Theo": 4.0
+     }
+    },
+    {
+     "line": 11,
+     "description": "Draft beer x2",
+     "amount": null,
+     "split_said": "just Kip",
+     "participants": [],
+     "shares": {},
+     "status": "unreadable"
+    },
+    {
+     "line": 12,
+     "description": "Tax",
+     "amount": 9.25,
+     "split_said": "in proportion to items",
+     "participants": [
+      "Rosa",
+      "Kip",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {}
+    },
+    {
+     "line": 13,
+     "description": "Tip",
+     "amount": 17.95,
+     "split_said": "in proportion to items",
+     "participants": [
+      "Rosa",
+      "Kip",
+      "Dana",
+      "Theo"
+     ],
+     "shares": {},
+     "percent": 20.0,
+     "computed": "20% of $89.75"
+    }
+   ],
+   "items_total": 116.95,
+   "stated_total": 115.0,
+   "unreadable_items": [
+    11
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "kind": "unreadable",
+   "detail": "receipt on line 4: 'Draft beer x2' (line 11) is unreadable ([?]), so it's not in the balances. Everything else on the receipt is counted, and the tax/tip split will shift a little once it's added. Tell me the number and I'll redo it.",
+   "lines": [
+    4,
+    11
+   ],
+   "description": "Draft beer x2"
+  }
+ ],
+ "assumptions": [
+  "Line 4 receipt: Tax, Tip split in proportion to what each person's items cost."
+ ],
+ "conversions": [],
+ "rates": [],
+ "rounding_rule": "Shares are worked out in whole cents and rounded down; the leftover cents from an uneven split go one at a time to the people in that expense who didn't pay it, taking turns in People-list order across the whole trip."
+}

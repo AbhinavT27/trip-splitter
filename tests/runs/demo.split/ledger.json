@@ -1,0 +1,408 @@
+{
+ "trip": "Tahoe weekend",
+ "currency": "USD",
+ "symbol": "$",
+ "people": [
+  "Sam",
+  "Jess",
+  "Leo",
+  "Mia"
+ ],
+ "people_given": true,
+ "nights": {
+  "Sam": 3.0,
+  "Jess": 3.0,
+  "Leo": 2.0,
+  "Mia": 3.0
+ },
+ "expense_count": 9,
+ "counted_count": 9,
+ "total": 1293.34,
+ "average_share": 323.34,
+ "spend_range": {
+  "min": {
+   "name": "Leo",
+   "share": 226.04
+  },
+  "max": {
+   "name": "Mia",
+   "share": 369.14
+  }
+ },
+ "per_person": [
+  {
+   "name": "Sam",
+   "paid": 696.6,
+   "share": 362.73,
+   "net": 333.87
+  },
+  {
+   "name": "Jess",
+   "paid": 219.8,
+   "share": 335.43,
+   "net": -115.63
+  },
+  {
+   "name": "Leo",
+   "paid": 164.8,
+   "share": 226.04,
+   "net": -61.24
+  },
+  {
+   "name": "Mia",
+   "paid": 212.14,
+   "share": 369.14,
+   "net": -157.0
+  }
+ ],
+ "transfers": [
+  {
+   "from": "Mia",
+   "to": "Sam",
+   "amount": 157.0,
+   "for": [
+    "Cabin (Airbnb)",
+    "Gas home"
+   ],
+   "note": "Tahoe weekend: Cabin (Airbnb), Gas home"
+  },
+  {
+   "from": "Jess",
+   "to": "Sam",
+   "amount": 115.63,
+   "for": [
+    "Cabin (Airbnb)"
+   ],
+   "note": "Tahoe weekend: Cabin (Airbnb)"
+  },
+  {
+   "from": "Leo",
+   "to": "Sam",
+   "amount": 61.24,
+   "for": [
+    "Cabin (Airbnb)"
+   ],
+   "note": "Tahoe weekend: Cabin (Airbnb)"
+  }
+ ],
+ "transfer_method": {
+  "people_settling": 4,
+  "greedy": 3,
+  "fewest": 3,
+  "searched": true
+ },
+ "expenses": [
+  {
+   "id": 1,
+   "line": 5,
+   "text": "Cabin (Airbnb) $642 paid by Sam, by nights",
+   "description": "Cabin (Airbnb)",
+   "amount": 642.0,
+   "payer": "Sam",
+   "method": "nights",
+   "split_said": "by nights",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 175.09,
+    "Jess": 175.1,
+    "Leo": 116.72,
+    "Mia": 175.09
+   },
+   "status": "counted",
+   "nights": {
+    "Sam": 3.0,
+    "Jess": 3.0,
+    "Leo": 2.0,
+    "Mia": 3.0
+   }
+  },
+  {
+   "id": 2,
+   "line": 6,
+   "text": "Gas on the way up $61.75 Jess paid, everyone",
+   "description": "Gas on the way up",
+   "amount": 61.75,
+   "payer": "Jess",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 15.44,
+    "Jess": 15.43,
+    "Leo": 15.44,
+    "Mia": 15.44
+   },
+   "status": "counted"
+  },
+  {
+   "id": 3,
+   "line": 7,
+   "text": "Groceries at Pine Cone Market, paid by Mia, itemized:",
+   "description": "Groceries at Pine Cone Market",
+   "amount": 122.14,
+   "payer": "Mia",
+   "method": "itemized",
+   "split_said": "",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 33.66,
+    "Jess": 33.67,
+    "Leo": 14.74,
+    "Mia": 40.07
+   },
+   "status": "counted",
+   "items": [
+    {
+     "line": 8,
+     "description": "Breakfast stuff",
+     "amount": 32.4,
+     "split_said": "everyone",
+     "participants": [
+      "Sam",
+      "Jess",
+      "Leo",
+      "Mia"
+     ],
+     "shares": {
+      "Sam": 8.1,
+      "Jess": 8.1,
+      "Leo": 8.1,
+      "Mia": 8.1
+     }
+    },
+    {
+     "line": 9,
+     "description": "Steaks",
+     "amount": 46.0,
+     "split_said": "not Leo",
+     "participants": [
+      "Sam",
+      "Jess",
+      "Mia"
+     ],
+     "shares": {
+      "Sam": 15.33,
+      "Jess": 15.34,
+      "Mia": 15.33
+     }
+    },
+    {
+     "line": 10,
+     "description": "Veggie burgers",
+     "amount": 12.5,
+     "split_said": "just Leo and Mia",
+     "participants": [
+      "Leo",
+      "Mia"
+     ],
+     "shares": {
+      "Leo": 6.25,
+      "Mia": 6.25
+     }
+    },
+    {
+     "line": 11,
+     "description": "Wine",
+     "amount": 28.0,
+     "split_said": "Sam, Jess and Mia",
+     "participants": [
+      "Sam",
+      "Jess",
+      "Mia"
+     ],
+     "shares": {
+      "Sam": 9.34,
+      "Jess": 9.33,
+      "Mia": 9.33
+     }
+    },
+    {
+     "line": 12,
+     "description": "Tax",
+     "amount": 3.24,
+     "split_said": "in proportion to items",
+     "participants": [
+      "Sam",
+      "Jess",
+      "Leo",
+      "Mia"
+     ],
+     "shares": {}
+    }
+   ],
+   "items_total": 122.14
+  },
+  {
+   "id": 4,
+   "line": 13,
+   "text": "Sat dinner at Lakeview Grill $164.80 paid by Leo, everyone",
+   "description": "Sat dinner at Lakeview Grill",
+   "amount": 164.8,
+   "payer": "Leo",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 41.2,
+    "Jess": 41.2,
+    "Leo": 41.2,
+    "Mia": 41.2
+   },
+   "status": "counted"
+  },
+  {
+   "id": 5,
+   "line": 14,
+   "text": "Kayak rental $120 paid by Mia, everyone",
+   "description": "Kayak rental",
+   "amount": 120.0,
+   "payer": "Mia",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 30.0,
+    "Jess": 30.0,
+    "Leo": 30.0,
+    "Mia": 30.0
+   },
+   "status": "counted"
+  },
+  {
+   "id": 6,
+   "line": 15,
+   "text": "Kayak refund (30.00) to Mia, everyone (returned one kayak early)",
+   "description": "Kayak refund",
+   "amount": -30.0,
+   "payer": "Mia",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": -7.5,
+    "Jess": -7.5,
+    "Leo": -7.5,
+    "Mia": -7.5
+   },
+   "status": "counted",
+   "notes": [
+    "returned one kayak early"
+   ],
+   "refund": true
+  },
+  {
+   "id": 7,
+   "line": 16,
+   "text": "gas 61.75 jess, everyone",
+   "description": "gas",
+   "amount": 61.75,
+   "payer": "Jess",
+   "method": "equal",
+   "split_said": "everyone",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Leo",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 15.44,
+    "Jess": 15.43,
+    "Leo": 15.44,
+    "Mia": 15.44
+   },
+   "status": "counted"
+  },
+  {
+   "id": 8,
+   "line": 17,
+   "text": "Sun brunch $96.30 Jess paid, not Leo (he'd already left)",
+   "description": "Sun brunch",
+   "amount": 96.3,
+   "payer": "Jess",
+   "method": "equal",
+   "split_said": "not Leo",
+   "participants": [
+    "Sam",
+    "Jess",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 32.1,
+    "Jess": 32.1,
+    "Mia": 32.1
+   },
+   "status": "counted",
+   "notes": [
+    "he'd already left"
+   ]
+  },
+  {
+   "id": 9,
+   "line": 18,
+   "text": "Gas home $54.60 Sam, split between Sam and Mia",
+   "description": "Gas home",
+   "amount": 54.6,
+   "payer": "Sam",
+   "method": "equal",
+   "split_said": "split between Sam and Mia",
+   "participants": [
+    "Sam",
+    "Mia"
+   ],
+   "shares": {
+    "Sam": 27.3,
+    "Mia": 27.3
+   },
+   "status": "counted"
+  }
+ ],
+ "flags": [
+  {
+   "kind": "possible duplicate",
+   "detail": "lines 6 and 16: 'Gas on the way up' and 'gas', both $61.75 paid by Jess. Both are counted. If it's the same charge, tell me and I'll take one out.",
+   "lines": [
+    6,
+    16
+   ],
+   "description": "Gas on the way up",
+   "amount": 61.75
+  }
+ ],
+ "assumptions": [
+  "Line 7 receipt: Tax split in proportion to what each person's items cost."
+ ],
+ "conversions": [],
+ "rates": [],
+ "rounding_rule": "Shares are worked out in whole cents and rounded down; the leftover cents from an uneven split go one at a time to the people in that expense who didn't pay it, taking turns in People-list order across the whole trip."
+}

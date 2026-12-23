@@ -1,0 +1,14 @@
+Trip: beach house trip
+People: Sam, Priya, Jess, Leo, Nico
+Nights: 3, Leo 2
+beach house trip
+- Rental house $1,204.50 sam paid
+- groceries 87.45 - Priya paid - everyone
+- 3/14 Dinner 118.40 Jess paid, not Leo
+- gas $60 Sam, split between Sam Leo
+- parking refund (45.00) to sam
+- Surf lesson x4 $240 paid by Priya, just Priya Jess Leo Sam
+- ice cream $[?] Leo
+- Dinner $118.40 jess paid not leo
+- Nico paid $30 for snacks, everyone
+- Leo left a day early
